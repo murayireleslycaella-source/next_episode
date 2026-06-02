@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Entertainment Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="wrap">
+
+    <!-- Header -->
+    <div class="tv-header">
+      <div class="tv-icon">&#128250;</div>
+      <div>
+        <div class="tv-title">Entertainment Tracker</div>
+        <div class="tv-sub">TV Show Log</div>
+      </div>
+    </div>
+
+    <!-- Show Name -->
+    <div class="field-group">
+      <label for="show-name">Show name</label>
+      <input type="text" id="show-name" placeholder="e.g. Breaking Bad" />
+    </div>
+
+    <!-- Season -->
+    <div class="field-group">
+      <label for="season">Season</label>
+      <input type="number" id="season" placeholder="e.g. 3" min="1" max="99" />
+    </div>
+
+    <!-- Episode + Next Episode Button -->
+    <div class="ep-row">
+      <div class="field-group">
+        <label for="episode">Episode</label>
+        <input type="number" id="episode" placeholder="e.g. 7" min="1" max="999" />
+      </div>
+      <button class="next-btn" onclick="nextEpisode()">&#9197; Next Episode</button>
+    </div>
+
+    <!-- Live Badge -->
+    <div id="ep-badge-wrap" class="ep-badge" style="display:none;">
+      &#128479; Now tracking: <span id="ep-label">—</span>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- Action Buttons -->
+    <div class="submit-row">
+      <button class="btn-reset" onclick="resetForm()">Clear</button>
+      <button class="btn-submit" onclick="submitForm()">Save entry</button>
+    </div>
+
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
